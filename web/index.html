@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocuVision · Document review</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row brand">
+        <div class="mark"><i></i><i></i><i></i></div>
+        DocuVision
+      </div>
+      <div class="row">
+        <span id="health">Local workspace</span
+        ><button id="sample">Load sample</button
+        ><button class="primary" id="upload">＋ Add documents</button>
+      </div>
+    </header>
+    <main>
+      <input
+        type="file"
+        hidden
+        multiple
+        id="files"
+        accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp"
+      />
+      <div class="bar top">
+        <div>
+          <h1>Document review</h1>
+          <p id="status" role="status">Preparing your workspace…</p>
+        </div>
+        <div class="row">
+          <label class="option"
+            ><input type="checkbox" id="force" /> Force OCR for PDFs</label
+          ><select id="queue" aria-label="Document"></select
+          ><button id="remove">Remove</button>
+        </div>
+      </div>
+      <div class="layout">
+        <section id="viewer">
+          <div class="bar">
+            <div class="row">
+              <strong>Original</strong><span id="method"></span>
+            </div>
+            <div class="row controls">
+              <button id="prev" aria-label="Previous page">‹</button
+              ><span id="page"></span
+              ><button id="next" aria-label="Next page">›</button
+              ><button id="minus" aria-label="Zoom out">−</button
+              ><button id="zoom">100%</button
+              ><button id="plus" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div id="stage">
+            <div id="paper">
+              <img id="scan" alt="Document page" />
+              <div id="outline" hidden></div>
+            </div>
+          </div>
+          <div class="bar foot">
+            <span>Drop PDFs or images here · 16 MB each</span
+            ><a href="/api/sample.pdf" download>Sample PDF ↓</a>
+          </div>
+        </section>
+        <section id="review">
+          <div class="bar">
+            <strong>Extracted data</strong
+            ><span class="pill" id="state">Needs review</span>
+          </div>
+          <nav>
+            <button id="fieldsTab" class="active">Fields</button
+            ><button id="itemsTab">Line items</button
+            ><button id="textTab">Page text</button>
+          </nav>
+          <div class="content">
+            <div id="fields"></div>
+            <div id="items" hidden>
+              <div id="rows"></div>
+              <button id="add">＋ Add line</button>
+            </div>
+            <pre id="text" hidden></pre>
+          </div>
+          <div class="bottom">
+            <div id="checks"></div>
+            <label class="row"
+              ><input type="checkbox" id="approve" /> I reviewed the extracted
+              values</label
+            >
+            <div class="row export">
+              <select aria-label="Export format" id="format">
+                <option value="xlsx">Excel (.xlsx)</option>
+                <option value="csv">CSV (.csv)</option>
+                <option value="json">JSON (.json)</option></select
+              ><button class="primary" id="save">Export document ↓</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Processing stays on this device. Export your changes before closing or
+        refreshing.
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

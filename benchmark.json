@@ -1,0 +1,79 @@
+{
+  "scope": "Six synthetic documents sharing one layout",
+  "exact": 50,
+  "expected": 50,
+  "found": 50,
+  "field_f1": 1.0,
+  "classified": 6,
+  "matched_rows": 18,
+  "predicted_rows": 18,
+  "expected_rows": 18,
+  "cases": [
+    {
+      "kind": "Invoice",
+      "method": "native PDF",
+      "predicted": "Invoice",
+      "expected": 9,
+      "found": 9,
+      "exact": 9,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    },
+    {
+      "kind": "Invoice",
+      "method": "scan",
+      "predicted": "Invoice",
+      "expected": 9,
+      "found": 9,
+      "exact": 9,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    },
+    {
+      "kind": "Receipt",
+      "method": "native PDF",
+      "predicted": "Receipt",
+      "expected": 8,
+      "found": 8,
+      "exact": 8,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    },
+    {
+      "kind": "Receipt",
+      "method": "scan",
+      "predicted": "Receipt",
+      "expected": 8,
+      "found": 8,
+      "exact": 8,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    },
+    {
+      "kind": "Purchase order",
+      "method": "native PDF",
+      "predicted": "Purchase order",
+      "expected": 8,
+      "found": 8,
+      "exact": 8,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    },
+    {
+      "kind": "Purchase order",
+      "method": "scan",
+      "predicted": "Purchase order",
+      "expected": 8,
+      "found": 8,
+      "exact": 8,
+      "differences": [],
+      "matched_rows": 3,
+      "predicted_rows": 3
+    }
+  ]
+}
